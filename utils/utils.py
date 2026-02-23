@@ -311,8 +311,18 @@ def ensure_podman_running(client=None):
     if err or "Error:" in out or "Cannot connect" in out:
         print("Podman machine is not running. Attempting to start it...")
 
-        # Step 2: try to start machine
-        run_command("podman machine start >/dev/null 2>&1 || true", fail_on_failure=False, client=client)
+        # Step 2: try to start machine (cross-platform: no shell redirection)
+        if client:
+            logging.info("Starting Podman machine on remote host (SSH).")
+            run_command("podman machine start >/dev/null 2>&1 || true", fail_on_failure=False, client=client)
+        else:
+            logging.info("Starting Podman machine locally (cross-platform subprocess).")
+            subprocess.run(
+                ["podman", "machine", "start"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
 
         # Step 3: wait for startup
         time.sleep(3)
@@ -325,6 +335,7 @@ def ensure_podman_running(client=None):
         else:
             print("Podman machine started successfully.")
     else:
+        logging.info("Podman already running; skipping machine start.")
         print("Podman is already running.")
 
 def normalise_url(version, url):
