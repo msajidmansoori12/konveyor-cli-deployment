@@ -320,7 +320,7 @@ def ensure_podman_running(client=None):
         # Step 4: recheck status
         out2, err2 = run_command("podman images", fail_on_failure=False, client=client)
         if err2 or "Error:" in out2 or "Cannot connect" in out2:
-            print("❌ Failed to start Podman machine.")
+            print("Failed to start Podman machine.")
             raise SystemExit(1)
         else:
             print("Podman machine started successfully.")
