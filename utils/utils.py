@@ -327,7 +327,7 @@ def ensure_podman_running(client=None):
     else:
         print("Podman is already running.")
 
-def normalise_url(version, url):
+def normalize_url(version, url):
     if not url:
         raise ValueError("--image argument cannot be empty since MTA 8.1.0+")
     docker_config = os.path.expanduser("~/.docker/config.json")
